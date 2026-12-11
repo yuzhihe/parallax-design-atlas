@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>借书架 · 并置</title>
+<link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="../../shared/web.css">
+<script type="module" src="../../shared/web.js"></script>
+</head>
+<body class="shelf">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../../">并置</a><nav aria-label="作品分类"><a aria-current="page" href="../../web-design/">网页设计</a><a href="../../interactive-spaces/">交互空间</a><a href="../../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page project" data-work="shelf">
+<a class="back" href="../">‹ 网页设计</a>
+<h1>借书架</h1>
+<div class="shelf-layout">
+<div class="shelf-tools">
+<label class="picker" for="subject">主题<select id="subject"><option value="all">全部</option><option value="fiction">小说</option><option value="essay">散文</option><option value="poetry">诗歌</option></select></label>
+<label class="check"><input id="saved-only" type="checkbox"> 已存想借</label>
+</div>
+<p id="book-count" class="muted" aria-live="polite"></p>
+<ul id="books" class="books"></ul>
+</div>
+</main>
+</body>
+</html>

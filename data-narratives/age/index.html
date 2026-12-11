@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>人口的年龄 · 并置</title>
+<link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="../../shared/data.css">
+<script type="module" src="../../shared/data.js"></script>
+</head>
+<body class="age">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../../">并置</a><nav aria-label="作品分类"><a href="../../web-design/">网页设计</a><a href="../../interactive-spaces/">交互空间</a><a aria-current="page" href="../../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page project" data-work="age">
+<a class="back" href="../">‹ 数据叙事</a>
+<h1>人口的年龄</h1>
+<p class="intro">比较 2000、2010 和 2020 年的全国人口普查。</p>
+<div class="data-work">
+<figure class="data-figure" id="plot"></figure>
+<div class="data-tools"><div id="显示方式" class="switch" role="group" aria-label="显示方式"><button type="button" data-value="all" aria-pressed="true">年龄构成</button><button type="button" data-value="older" aria-pressed="false">65 岁及以上</button></div><div id="reading" class="reading" aria-live="polite"></div></div>
+</div>
+<details class="data-source"><summary>数据与方法</summary><p>采用各次公报的全国口径。2020 年的 15–64 岁占比用 100% 减去两端年龄组已公布的百分比，保留两位小数。</p><p class="sources"><a href="https://www.stats.gov.cn/sj/ndsj/2012/html/D0306C.HTM">国家统计局 · 2000、2010 年人口普查基本情况</a> <a href="https://www.stats.gov.cn/zt_18555/zdtjgz/zgrkpc/dqcrkpc/ggl/202302/t20230215_1904001.html">国家统计局 · 第七次全国人口普查公报（第五号）</a></p><div id="table" class="data-table"></div></details>
+</main>
+</body>
+</html>

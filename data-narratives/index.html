@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1eb">
-<title>数据叙事 · 并置 PARALLAX</title>
+<meta name="color-scheme" content="light">
+<title>数据叙事 · 并置</title>
 <link rel="icon" href="../shared/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="../shared/gallery.css">
-
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="../shared/index.css">
+<script type="module" src="../shared/index.js"></script>
 </head>
-<body class="">
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="mast"><a class="brand" href="../"><img src="../shared/mark.svg" alt="" width="23" height="23">并置 <span>PARALLAX</span></a><nav aria-label="展厅"><a href="../web-design/">网页设计</a><a href="../interactive-spaces/">交互空间</a><a href="../data-narratives/" aria-current="page">数据叙事</a></nav></header>
-<main id="main" class="frame gallery gallery-data-narratives">
-  <header class="gallery-intro"><p class="label">Data Narratives</p><h1>数据叙事<b>.</b></h1><div><h2>把数字变成可以追问的故事。</h2><p>从地铁脉搏到街道热量，通过图表、地图和变量探索四组明确标注的模拟数据。</p></div></header>
-  <section class="work-grid" aria-label="数据叙事作品"><a class="work-card" href="transit/"><img class="cover cover-transit" src="../shared/art/transit.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">City in Intervals / 交通 · 时序</p><h2>城市换气</h2><p>对照虚构地铁线路的工作日与周末客流，检查峰值出现的时间。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="shade/"><img class="cover cover-shade" src="../shared/art/shade.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Shade Atlas / 城市 · 地图</p><h2>一条街的夏天</h2><p>调动时钟，在一个虚构街区对照无遮阴路面和有树荫路面的温度。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="songs/"><img class="cover cover-songs" src="../shared/art/songs.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Between Choruses / 音乐 · 分布</p><h2>副歌之间</h2><p>比较四组示意曲库里首次副歌的时间，找出平均值遮住的分布。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="night/"><img class="cover cover-night" src="../shared/art/night.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">After the Lights / 生态 · 热力图</p><h2>暗夜名录</h2><p>按小时和观测点比较示意夜空亮度，检查最暗时段是否一致。</p></div><span class="enter" aria-hidden="true">↗</span></div></a></section>
-</main><footer class="foot"><a class="brand" href="../">并置 <span>PARALLAX</span></a><p>数字设计作品集</p><a href="#main">回到顶部</a></footer>
+<body class="data-narratives">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../">并置</a><nav aria-label="作品分类"><a href="../web-design/">网页设计</a><a href="../interactive-spaces/">交互空间</a><a aria-current="page" href="../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page index collection">
+<h1>数据叙事</h1>
+<div class="index-grid">
+<ul class="collection-list"><li><a data-preview="daylight" href="daylight/"><strong>一天有多长</strong><span>北京、香港和新加坡的日长</span></a></li><li><a data-preview="rain" href="rain/"><strong>香港的雨季</strong><span>逐月看雨量与雨日</span></a></li><li><a data-preview="age" href="age/"><strong>人口的年龄</strong><span>三次人口普查里的年龄构成</span></a></li><li><a data-preview="air" href="air/"><strong>空气随高度变薄</strong><span>从海平面到 20 公里</span></a></li></ul>
+<figure class="index-preview">
+<a href="daylight/" id="featured-link" aria-label="查看一天有多长"><canvas id="featured" width="960" height="655" aria-hidden="true"></canvas></a>
+<figcaption><span id="featured-title">一天有多长</span></figcaption>
+</figure>
+</div>
+</main>
 </body>
 </html>

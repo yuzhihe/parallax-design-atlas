@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>展墙 · 并置</title>
+<link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="../../shared/space.css">
+<script type="module" src="../../shared/space.js"></script>
+</head>
+<body class="wall">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../../">并置</a><nav aria-label="作品分类"><a href="../../web-design/">网页设计</a><a aria-current="page" href="../../interactive-spaces/">交互空间</a><a href="../../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page project" data-work="wall">
+<a class="back" href="../">‹ 交互空间</a>
+<h1>展墙</h1>
+<p class="intro">在同一面墙上调整三幅画的高度与间距。虚线是 1.50 米的视线。</p>
+<div class="instrument">
+<figure class="surface"><canvas id="scene" width="960" height="520" role="img" aria-label="三幅画与 1.50 米视线的墙面示意"></canvas></figure>
+<div class="instrument-controls"><label class="range" for="height"><span>画框中心</span><output id="height-value" for="height"></output><input id="height" type="range" min="110" max="190" value="150" step="2"></label><label class="range" for="spacing"><span>画框间距</span><output id="spacing-value" for="spacing"></output><input id="spacing" type="range" min="10" max="50" value="25" step="1"></label></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,211 +1,194 @@
-const chart = document.querySelector('#chart');
-const legend = document.querySelector('#chart-legend');
-const reading = document.querySelector('#reading');
-const table = document.querySelector('#data-table');
-const slider = document.querySelector('#chart-slider');
-const select = document.querySelector('#chart-select');
-const time = document.querySelector('#cursor-time');
-const work = document.querySelector('[data-work]').dataset.work;
+import { atmosphere, census, cities, colors, hoursOfDay, rainDays, rainfall } from './series.js';
 
-const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const num = new Intl.NumberFormat('zh-CN');
-const svg = (content, title, description, viewBox = '0 0 720 352', interactive = false) =>
-  `<svg viewBox="${viewBox}" role="${interactive ? 'group' : 'img'}" aria-labelledby="viz-title viz-desc"><title id="viz-title">${escape(title)}</title><desc id="viz-desc">${escape(description)}</desc>${content}</svg>`;
-const label = (x, y, value, anchor = 'middle', small = false) =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" class="viz-text${small ? ' small' : ''}">${escape(value)}</text>`;
+const work = document.querySelector('[data-work]').dataset.work;
+const figure = document.getElementById('plot');
+const reading = document.getElementById('reading');
+const table = document.getElementById('table');
+const byId = id => document.getElementById(id);
+const ticks = [1,32,60,91,121,152,182,213,244,274,305,335];
+const monthNames=Array.from({length:12},(_,i)=>(i+1)+' 月');
+
 const line = (x1,y1,x2,y2,stroke,width=1,dash='') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
-const circle = (x,y,r,fill,stroke='none') =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
-const rect = (x,y,w,h,fill,other='') =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${other}/>`;
-const legendItem = (color, text) => `<span><i style="background:${color}"></i>${escape(text)}</span>`;
-const read = (caption,value,explanation) => {
-  reading.innerHTML = `<span>${escape(caption)}</span><strong>${escape(value)}</strong><p>${escape(explanation)}</p>`;
-};
-const tabulate = (columns, rows) => {
-  table.innerHTML = `<table><thead><tr>${columns.map(col=>`<th scope="col">${escape(col)}</th>`).join('')}</tr></thead><tbody>${
-    rows.map(row=>`<tr>${row.map((cell,index)=>index===0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')
-  }</tbody></table>`;
-};
-function switches(update) {
-  const buttons=[...document.querySelectorAll('[data-select]')];
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    update(button.dataset.select);
-  }));
+const label = (x,y,value,anchor='middle',cls='chart-label') =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${value}</text>`;
+const dot = (x,y,fill) => `<circle cx="${x}" cy="${y}" r="4" fill="${fill}" stroke="#f8f8f5" stroke-width="1.3"/>`;
+const bar = (x,y,w,h,fill,attrs='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${attrs}/>`;
+const poly = (points,color,dash='') =>
+  `<polyline points="${points.map(pair=>pair.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2.25" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
+
+function setup() {
+  const w=Math.max(275,Math.round(figure.clientWidth || 650));
+  const narrow=w<495;
+  const x0=43, x1=w-17, y0=narrow ? 205 : 255, y1=35;
+  return {w, narrow, x0, x1, y0, y1, x:(v,max)=>x0+(x1-x0)*v/max, y:(v,min,max)=>y0-(y0-y1)*(v-min)/(max-min)};
 }
-function renderedHitZones() {
-  chart.querySelectorAll('[data-viz]').forEach(target => {
-    const activate = () => {
-      const { viz, hour } = target.dataset;
-      if (select) select.value=viz;
-      if (slider) slider.value=hour ?? viz;
-      (select || slider).dispatchEvent(new Event(select ? 'change' : 'input'));
-    };
-    target.addEventListener('click',activate);
+
+function render(content,w,h,title,description,interactive=false) {
+  figure.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="${interactive?'group':'img'}" aria-labelledby="plot-title plot-desc"><title id="plot-title">${title}</title><desc id="plot-desc">${description}</desc>${content}</svg>`;
+}
+
+function grid(frame, marks, unit, min, max) {
+  let content=label(frame.x0,20,unit,'start');
+  for (const value of marks) {
+    const y=frame.y(value,min,max);
+    content+=line(frame.x0,y,frame.x1,y,'#dbdfd7')+label(frame.x0-7,y+4,value,'end');
+  }
+  return content;
+}
+
+function key(x,y,color,description,dash='') {
+  return line(x,y-4,x+17,y-4,color,2.4,dash)+label(x+23,y,description,'start','chart-key');
+}
+
+function tableHTML(columns,rows) {
+  const head=columns.length ? '<thead><tr>'+columns.map(c=>`<th scope="col">${c}</th>`).join('')+'</tr></thead>' : '';
+  return '<table>'+head+'<tbody>'+rows.map(([first,...rest])=>`<tr><th scope="row">${first}</th>${rest.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function setSwitch(group,update) {
+  const buttons=[...byId(group).querySelectorAll('button')];
+  for(const button of buttons) button.addEventListener('click',()=>{
+    for(const choice of buttons) choice.setAttribute('aria-pressed',String(choice===button));
+    update(button.dataset.value);
   });
 }
-
-function transit() {
-  const colors=['#396955','#b85840'];
-  const examples={
-    weekday:[
-      [1020,2880,7050,6490,3680,2710,2580,2640,2860,3310,4080,6250,7660,5920,3650,2100,1420],
-      [ 590,1760,4180,3750,2520,1920,2230,2070,2630,2570,3320,3940,5080,4250,2630,1980,1010],
-    ],
-    weekend:[
-      [ 610,1120,1670,2210,3230,4020,4920,5320,6010,5630,5520,5650,5480,4650,4030,2690,1650],
-      [ 460, 710,1120,1560,2380,3020,3350,3860,4830,4230,4720,5030,4480,3750,2890,2060,1530],
-    ],
-  };
-  let kind='weekday';
-  const hours=Array.from({length:17},(_,i)=>String(i+6).padStart(2,'0')+':00');
-  const x=i=>66+i*37.6, y=v=>300-v/8000*253;
-  function render(rebuildTable=false) {
-    const i=Number(slider.value), values=examples[kind];
-    const sum=values[0][i]+values[1][i];
-    time.textContent=hours[i];
-    read(hours[i]+' / 两线合计',num.format(sum)+' 人次',`青线 ${num.format(values[0][i])} 人次，朱线 ${num.format(values[1][i])} 人次。`);
-    let content=label(66,24,'每小时进站量（人次）','start');
-    for(let value=0;value<=8000;value+=2000) {
-      content+=line(66,y(value),674,y(value),'#cbd1c2')+label(58,y(value)+5,num.format(value),'end',true);
-    }
-    for(let tick=0;tick<=16;tick+=4) content+=label(x(tick),326,hours[tick]);
-    content+=rect(x(i)-13,42,26,258,'#d0decf61')+line(x(i),40,x(i),300,'#728073',1,'4 4');
-    values.forEach((series,index)=>{
-      const points=series.map((v,j)=>[x(j),y(v)].join(',')).join(' ');
-      content+=`<polyline points="${points}" fill="none" stroke="${colors[index]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-      content+=series.map((v,j)=>circle(x(j),y(v),i===j ? 6 : 2.3,colors[index],i===j ? '#fff' : 'none')).join('');
-    });
-    for(let j=0;j<=16;j++) content+=`<g class="viz-hit" data-viz="${j}">${rect(x(j)-17,37,34,264,'transparent')}<title>${hours[j]}</title></g>`;
-    chart.innerHTML=svg(content,'两条地铁线路的模拟客流曲线','使用时段滑块读取每小时客流，或查看下方数据表。');
-    legend.innerHTML=legendItem(colors[0],'青线')+legendItem(colors[1],'朱线');
-    renderedHitZones();
-    if(rebuildTable) tabulate(['时段','青线（人次）','朱线（人次）'],hours.map((hour,j)=>[hour,...values.map(series=>num.format(series[j]))]));
-  }
-  switches(value=>{kind=value;render(true);});
-  slider.addEventListener('input',()=>render());
-  render(true);
+function trackResize(draw) {
+  const resize = new ResizeObserver(draw);
+  resize.observe(figure);
+  draw();
+}
+function formatDate(day) {
+  return new Date(Date.UTC(2026,0,day)).toLocaleDateString('zh-CN',{timeZone:'UTC',month:'long',day:'numeric'});
+}
+function clock(hours) {
+  const minutes=Math.round(hours*60);
+  return `${Math.floor(minutes/60)} 小时 ${minutes%60} 分`;
 }
 
-function shade() {
-  const streets=['榆树路','砖厂巷','河岸步道','总站广场','旧城台阶','东门路口'];
-  const hours=['10:00','12:00','14:00','16:00'];
-  const sun=[
-    [28,33,38,35],[31,35,40,38],[29,33,36,33],
-    [32,38,42,39],[29,34,39,37],[30,36,41,38],
-  ];
-  const reductions=[
-    [2,4,6,5],[1,3,3,2],[3,4,5,4],[0,1,2,1],[1,2,4,3],[2,3,4,3],
-  ];
-  const zones=[[112,71,130,77],[274,76,130,72],[445,49,116,91],[97,198,145,77],[271,183,140,83],[458,181,127,84]];
-  const tones=['#ead7b6','#dfb288','#d98a62','#b25e40','#843b33'];
-  const tone=value=>tones[Math.max(0,Math.min(4,Math.floor((value-28)/3)))];
-  function render() {
-    const h=Number(slider.value), i=Number(select.value);
-    const difference=reductions[i][h];
-    time.textContent=hours[h];
-    read(streets[i]+' / '+hours[h], difference+' °C',`模拟气温：无遮阴处 ${sun[i][h]} °C，树荫下 ${sun[i][h]-difference} °C。`);
-    let content=rect(0,0,720,350,'#ede5d5')+`<path d="M586,-20 Q556,30 594,96 T630,198 Q603,257 672,370 L742,370 L742,-20Z" fill="#91b3aa"/>`;
-    content+=`<path d="M571,0 Q545,49 580,110 T615,204 Q601,262 652,342" fill="none" stroke="#edf4d5" stroke-width="2"/>`;
-    content+=`<path d="M39 163 L548 156 M252 27 L254 304 M433 24 L430 325 M42 292 L608 283" fill="none" stroke="#fffaf0" stroke-width="12"/>`;
-    content+=`<path d="M28 163 L551 156 M252 30 L254 304 M432 24 L431 326 M42 292 L607 283" fill="none" stroke="#ab9a86" stroke-width="1" stroke-dasharray="3 5"/>`;
-    zones.forEach(([x,y,w,hh],index)=>{
-      const value=sun[index][h];
-      content+=`<g class="viz-hit" data-viz="${index}">${rect(x,y,w,hh,tone(value),`rx="5" stroke="${index===i?'#292820':'#916c59'}" stroke-width="${index===i ? 4 : 1}"`)}
-      ${rect(x+8,y+8,w-16,hh-16,tone(value-reductions[index][h]),'rx="2" fill-opacity=".73" stroke="#fff5e0" stroke-opacity=".6"')}
-      <text x="${x+w/2}" y="${y+hh/2+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${value>=40 ? '#fffbef' : '#292520'}">${streets[index]}</text><title>${streets[index]}，${value} °C</title></g>`;
+function daylight() {
+  const input=byId('day');
+  const min=8,max=16;
+  function draw() {
+    const f=setup();
+    const day=Number(input.value);
+    byId('day-value').textContent=formatDate(day);
+    const levels=cities.map(([city,latitude])=>[city,hoursOfDay(day,latitude)]);
+    reading.innerHTML=tableHTML([],levels.map(([city,hours])=>[city,clock(hours)]));
+    let content=grid(f,[8,10,12,14,16],'日出至日落（小时）',min,max);
+    ticks.forEach((d,i)=>{if (i%2===0) content+=label(f.x(d-1,364),f.y0+22,monthNames[i],i===0?'start':'middle');});
+    const current=f.x(day-1,364);
+    content+=line(current,f.y1,current,f.y0,'#706e5f',1,'3 4');
+    cities.forEach(([city,lat],i)=>{
+      const times=Array.from({length:92},(_,j)=>[f.x(j*4,364),f.y(hoursOfDay(j*4+1,lat),min,max)]);
+      content+=poly(times,colors[i])+dot(current,f.y(levels[i][1],min,max),colors[i]);
+      content+=key(f.x0+i*80,f.y0+55,colors[i],city);
     });
-    content+=label(670,33,'北')+line(669,40,669,67,'#43362f',1.6);
-    chart.innerHTML=svg(content,'虚构街区各街段的模拟气温','通过街段下拉选择器或点击地图选择街段。', '0 0 720 350', true);
-    legend.innerHTML=tones.map((color,index)=>legendItem(color,['≤30 °C','31–33 °C','34–36 °C','37–39 °C','≥40 °C'][index])).join('');
-    renderedHitZones();
-    tabulate(['街段','无遮阴（°C）','树荫下（°C）','温差（°C）'],streets.map((street,j)=>[street,sun[j][h],sun[j][h]-reductions[j][h],reductions[j][h]]));
+    render(content,f.w,f.y0+71,'三地日长的全年走势','使用日期滑块读取三地当天由日出到日落的时间。');
   }
-  slider.addEventListener('input',render);
-  select.addEventListener('change',render);
-  render();
+  input.addEventListener('input',draw);
+  table.innerHTML=tableHTML(['每月 1 日',...cities.map(([c])=>c)],ticks.map((d,i)=>[monthNames[i],...cities.map(([,lat])=>clock(hoursOfDay(d,lat))) ]));
+  trackResize(draw);
 }
 
-function songs() {
-  const years=['1990 年代','2000 年代','2010 年代','2020 年代'];
-  const seconds=[
-    [18,29,32,37,38,43,45,47,56,60,62,70],[14,26,32,34,36,39,44,46,49,53,66,73],
-    [10,22,24,29,34,38,39,46,53,54,61,64],[8,9,15,20,24,28,32,36,37,48,56,68],
-  ];
-  const duration=[
-    [188,193,240,206,215,230,239,250,210,255,229,261],[192,205,198,189,213,215,228,224,196,251,240,238],
-    [173,199,188,198,224,203,213,188,236,253,229,220],[162,170,158,182,175,195,186,183,194,251,229,214],
-  ];
-  const colors=['#626983','#497c78','#996844','#9b4e77'];
-  const median=values=>{const sorted=values.slice().sort((a,b)=>a-b);return (sorted[5]+sorted[6])/2;};
-  let unit='seconds';
-  function render() {
-    const j=Number(select.value), share=unit==='share', max=share ? 40 : 80;
-    const values=seconds.map((series,k)=>series.map((v,i)=>share ? v/duration[k][i]*100 : v));
-    const format=v=>share ? v.toFixed(1)+'%' : Number(v.toFixed(1))+' 秒';
-    read(years[j]+' / 样本中位数',format(median(values[j])),`本组共 12 首。首次副歌介于 ${format(Math.min(...values[j]))} 与 ${format(Math.max(...values[j]))} 之间。`);
-    const x=value=>144+value/max*520;
-    let content=label(144,31,share?'距歌曲开头占比':'首次副歌距开头（秒）','start');
-    for(let i=0;i<=8;i++) {
-      const value=max*i/8;
-      content+=line(x(value),46,x(value),306,'#d7cbd0')+label(x(value),331,value+(share?'%':''));
-    }
-    values.forEach((samples,index)=>{
-      const center=79+index*60;
-      if(index===j) content+=rect(12,center-24,662,50,'#b87c9a19','rx="5"');
-      content+=label(134,center+4,years[index],'end');
-      const medianX=x(median(samples));
-      content+=line(medianX,center-20,medianX,center+20,'#452437',3);
-      content+=samples.map((sample,i)=>circle(x(sample),center+((i*7)%5-2)*6,5.8,colors[index],'#f7eee9')).join('');
+function rain() {
+  const selector=byId('month');
+  selector.value='6';
+  let mode='rain';
+  function draw() {
+    const f=setup(), index=Number(selector.value)-1;
+    const dry=mode==='days';
+    const data=dry?rainDays:rainfall, unit=dry?'天':'毫米';
+    const max=dry?20:500;
+    let content=grid(f,dry?[0,5,10,15,20]:[0,100,200,300,400,500],dry?'月平均雨日（天）':'月平均雨量（毫米）',0,max);
+    const width=(f.x1-f.x0)/12;
+    data.forEach((n,i)=>{
+      const x=f.x(i,12), top=f.y(n,0,max);
+      content+=bar(x+2,top,Math.max(3,width-4),f.y0-top,i===index?'#a63822':'#628778',`data-bar="${i}"`);
+      content+=bar(x,f.y1,width,f.y0-f.y1,'transparent',`data-bar="${i}"`);
+      if(!f.narrow || i%2===0) content+=label(x+width/2,f.y0+22,f.narrow ? String(i+1) : monthNames[i]);
     });
-    chart.innerHTML=svg(content,'四组示意曲库的首次副歌时间点图','每个点表示一首模拟歌曲，竖线表示当组中位数。');
-    legend.innerHTML=legendItem('#9b4e77','每个圆点为一首歌')+legendItem('#452437','组内中位数');
-    tabulate(['样本','全曲（秒）','首次副歌（秒）','占时长'],seconds[j].map((value,index)=>[index+1,duration[j][index],value,(value/duration[j][index]*100).toFixed(1)+'%']));
+    if (f.narrow) content+=label(f.x1,f.y0+22,'月','end');
+    render(content,f.w,f.y0+39,'香港天文台逐月气候平均值','使用月份选择框，或点击图中的月份查看读数。',true);
+    reading.innerHTML=`<span>${monthNames[index]}</span><b>${data[index].toFixed(dry?2:1)} ${unit}</b><p>${dry ? rainfall[index].toFixed(1)+' 毫米平均雨量' : rainDays[index].toFixed(2)+' 天平均雨日'}</p>`;
   }
-  switches(value=>{unit=value;render();});
-  select.addEventListener('change',render);
-  render();
+  selector.addEventListener('change',draw);
+  figure.addEventListener('click',event=>{
+    const index=event.target.dataset.bar;
+    if (index === undefined) return;
+    selector.value=String(Number(index)+1);
+    draw();
+  });
+  setSwitch('指标',value=>{mode=value; draw();});
+  table.innerHTML=tableHTML(['月份','雨量（毫米）','雨日（天）'],monthNames.map((month,i)=>[month,rainfall[i].toFixed(1),rainDays[i].toFixed(2)]));
+  trackResize(draw);
 }
 
-function night() {
-  const places=['商业街','社区公园','近郊水库','山地台站'];
-  const hours=['21:00','22:00','23:00','00:00','01:00','02:00','03:00'];
-  const data=[
-    [17.1,15.5,12.8,8.4,6.4,5.2,4.4],[3.4,2.9,1.9,.61,.42,.45,.49],
-    [.31,.25,.13,.052,.043,.05,.060],[.079,.046,.021,.013,.008,.009,.018],
-  ];
-  const tones=['#25334e','#345473','#46858a','#82a68d','#d9be79','#ead393'];
-  function paletteIndex(value) {
-    return Math.min(5,Math.max(0,Math.floor((Math.log10(value)+2.2)*1.5)));
-  }
-  function render() {
-    const h=Number(slider.value), i=Number(select.value), value=data[i][h];
-    time.textContent=hours[h];
-    const low=Math.min(...data[i]);
-    read(places[i]+' / '+hours[h],value.toFixed(3)+' lx',`本站最暗的一次记录在 ${hours[data[i].indexOf(low)]}，为 ${low.toFixed(3)} lx。`);
-    let content=label(142,30,'夜间水平照度（lux，对数色阶）','start');
-    hours.forEach((hour,j)=>{content+=label(177+j*75,303,hour);});
-    data.forEach((series,j)=>{
-      const t=73+j*49;
-      content+=label(127,t+26,places[j],'end');
-      series.forEach((cell,k)=>{
-        const colorIndex=paletteIndex(cell), x=142+k*75;
-        const active=i===j&&h===k;
-        content+=`<g class="viz-hit" data-viz="${j}" data-hour="${k}">${rect(x,t,69,42,tones[colorIndex],`rx="3" stroke="${active?'#a64c27':'none'}" stroke-width="3"`)}
-        <text x="${x+34.5}" y="${t+25}" text-anchor="middle" fill="${colorIndex<3?'#fff':'#18282a'}" font-size="14">${cell.toFixed(cell<.1 ? 3 : 1)}</text><title>${places[j]} ${hours[k]}，${cell} lx</title></g>`;
-      });
+function age() {
+  const palette=['#9aaf9b','#476c5a','#a64931'];
+  const ageBands=['0–14 岁','15–64 岁','65 岁及以上'];
+  let mode='all';
+  function draw() {
+    const f=setup();
+    const all=mode==='all';
+    const max=all?100:16;
+    const marks=all?[0,25,50,75,100]:[0,4,8,12,16];
+    let content=label(f.x0,20,all?'占总人口的比例':'65 岁及以上占比','start');
+    marks.forEach(v=>{
+      content+=line(f.x(v,max),43,f.x(v,max),222,'#d8ddd4')+label(f.x(v,max),239,v+'%',v===0?'start':v===max?'end':'middle');
     });
-    chart.innerHTML=svg(content,'四个观测点的模拟夜空照度热力图','点选表格中的格子，或使用时段滑块和观测点选择器。','0 0 720 327',true);
-    legend.innerHTML=legendItem(tones[0],'照度低')+legendItem(tones[2],'中间值')+legendItem(tones[5],'照度高');
-    renderedHitZones();
-    tabulate(['观测点',...hours],data.map((series,index)=>[places[index],...series.map(value=>value.toFixed(3))]));
+    census.forEach(([year,...bands],i)=>{
+      const y=58+53*i;
+      content+=label(f.x0-7,y+19,year,'end');
+      let sum=0;
+      if(all) {
+        bands.forEach((n,k)=>{
+          content+=bar(f.x(sum,max),y,f.x(n,max)-f.x0,26,palette[k]);
+          sum+=n;
+        });
+      } else {
+        const n=bands[2];
+        content+=bar(f.x0,y,f.x(n,max)-f.x0,26,palette[2]);
+        content+=`<text x="${f.x(n,max)-6}" y="${y+18}" text-anchor="end" fill="#fff" style="font: 12px Arial,sans-serif">${n.toFixed(2)}%</text>`;
+      }
+    });
+    if(all) ageBands.forEach((band,i)=>{content+=key(f.x0+i*(f.narrow?76:115),270,palette[i],f.narrow&&i===2?'65+ 岁':band);});
+    render(content,f.w,all?282:255,'三次全国人口普查年龄比例','颜色对应年龄组。图表下方的数据表给出各组准确百分比。');
+    const change=(census[2][3]-census[0][3]).toFixed(2);
+    reading.innerHTML=`<span>2020 年，65 岁及以上</span><b>13.50%</b><p>较 2000 年增加 ${change} 个百分点。</p>`;
   }
-  slider.addEventListener('input',render);
-  select.addEventListener('change',render);
-  render();
+  setSwitch('显示方式',value=>{mode=value;draw();});
+  table.innerHTML=tableHTML(['年份',...ageBands],census.map(([year,...bands])=>[year,...bands.map(n=>n.toFixed(2)+'%')]));
+  trackResize(draw);
 }
 
-const charts={transit,shade,songs,night};
-charts[work]();
+function air() {
+  const input=byId('altitude');
+  const base=atmosphere(0);
+  function draw() {
+    const f=setup(), km=Number(input.value), current=atmosphere(km);
+    byId('altitude-value').textContent=km+' km';
+    let content=grid(f,[0,25,50,75,100],'相对海平面（%）',0,100);
+    [0,5,10,15,20].forEach(v=>{content+=label(f.x(v,20),f.y0+22,v+' km',v===20?'end':v===0?'start':'middle');});
+    content+=line(f.x(km,20),f.y1,f.x(km,20),f.y0,'#706e5f',1,'3 4');
+    const n=185;
+    const profile=Array.from({length:n},(_,i)=>atmosphere(i*20/(n-1)));
+    ['气压','密度'].forEach((name,i)=>{
+      const points=profile.map((values,j)=>[f.x(j,n-1),f.y(values[i]/base[i]*100,0,100)]);
+      const dash=i?'5 4':'';
+      content+=poly(points,colors[i],dash)+dot(f.x(km,20),f.y(current[i]/base[i]*100,0,100),colors[i])+key(f.x0+i*82,f.y0+53,colors[i],name,dash);
+    });
+    render(content,f.w,f.y0+68,'高度和空气的压力及密度','两条曲线用海平面的数值归一化。海拔滑块可以查看具体压力和密度。');
+    reading.innerHTML=tableHTML([],[
+      ['压力',current[0].toFixed(1)+' kPa'],
+      ['密度',current[1].toFixed(3)+' kg/m³'],
+    ]);
+  }
+  input.addEventListener('input',draw);
+  table.innerHTML=tableHTML(['海拔','压力','密度'],[0,2,5,8,11,15,20].map(km=>{
+    const [p,d]=atmosphere(km);
+    return [km+' km',p.toFixed(1)+' kPa',d.toFixed(3)+' kg/m³'];
+  }));
+  trackResize(draw);
+}
+
+({ daylight, rain, age, air })[work]();

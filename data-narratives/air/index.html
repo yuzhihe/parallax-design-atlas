@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>空气随高度变薄 · 并置</title>
+<link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="../../shared/data.css">
+<script type="module" src="../../shared/data.js"></script>
+</head>
+<body class="air">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../../">并置</a><nav aria-label="作品分类"><a href="../../web-design/">网页设计</a><a href="../../interactive-spaces/">交互空间</a><a aria-current="page" href="../../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page project" data-work="air">
+<a class="back" href="../">‹ 数据叙事</a>
+<h1>空气随高度变薄</h1>
+<p class="intro">压力和密度都在减少，但速度不同。</p>
+<div class="data-work">
+<figure class="data-figure" id="plot"></figure>
+<div class="data-tools"><label class="range" for="altitude"><span>海拔</span><output id="altitude-value" for="altitude"></output><input id="altitude" type="range" min="0" max="20" value="5" step="0.5"></label><div id="reading" class="reading" aria-live="polite"></div></div>
+</div>
+<details class="data-source"><summary>数据与方法</summary><p>采用 NASA Glenn 标准大气公制曲线，以海平面模型值为 100%。0–11 公里使用对流层公式，11–20 公里使用平流层下部公式。</p><p class="sources"><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/">NASA Glenn · 公制地球大气模型</a></p><div id="table" class="data-table"></div></details>
+</main>
+</body>
+</html>

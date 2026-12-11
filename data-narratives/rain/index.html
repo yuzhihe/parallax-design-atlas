@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>香港的雨季 · 并置</title>
+<link rel="icon" href="../../shared/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../shared/base.css"><link rel="stylesheet" href="../../shared/data.css">
+<script type="module" src="../../shared/data.js"></script>
+</head>
+<body class="rain">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../../">并置</a><nav aria-label="作品分类"><a href="../../web-design/">网页设计</a><a href="../../interactive-spaces/">交互空间</a><a aria-current="page" href="../../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page project" data-work="rain">
+<a class="back" href="../">‹ 数据叙事</a>
+<h1>香港的雨季</h1>
+<p class="intro">香港天文台 1991–2020 年逐月气候平均值。</p>
+<div class="data-work">
+<figure class="data-figure" id="plot"></figure>
+<div class="data-tools"><div id="指标" class="switch" role="group" aria-label="指标"><button type="button" data-value="rain" aria-pressed="true">雨量</button><button type="button" data-value="days" aria-pressed="false">雨日</button></div><label class="picker" for="month">月份<select id="month"><option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></label><div id="reading" class="reading" aria-live="polite"></div></div>
+</div>
+<details class="data-source"><summary>数据与方法</summary><p>雨量是月累计雨量的多年平均。雨日指日雨量达到 0.1 毫米的日数，取逐月多年的平均。</p><p class="sources"><a href="https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm">香港天文台 · 1991–2020 年气候平均值</a></p><div id="table" class="data-table"></div></details>
+</main>
+</body>
+</html>

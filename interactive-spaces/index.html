@@ -3,18 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f1eb">
-<title>交互空间 · 并置 PARALLAX</title>
+<meta name="color-scheme" content="light">
+<title>交互空间 · 并置</title>
 <link rel="icon" href="../shared/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="../shared/gallery.css">
-
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="../shared/index.css">
+<script type="module" src="../shared/index.js"></script>
 </head>
-<body class="">
-<a class="skip" href="#main">跳到主要内容</a>
-<header class="mast"><a class="brand" href="../"><img src="../shared/mark.svg" alt="" width="23" height="23">并置 <span>PARALLAX</span></a><nav aria-label="展厅"><a href="../web-design/">网页设计</a><a href="../interactive-spaces/" aria-current="page">交互空间</a><a href="../data-narratives/">数据叙事</a></nav></header>
-<main id="main" class="frame gallery gallery-interactive-spaces">
-  <header class="gallery-intro"><p class="label">Interactive Spaces</p><h1>交互空间<b>.</b></h1><div><h2>用动作理解空间。</h2><p>旋转一座展馆、推动潮线、改变光线，也可以编一段由你控制的光谱。</p></div></header>
-  <section class="work-grid" aria-label="交互空间作品"><a class="work-card" href="orbit/"><img class="cover cover-orbit" src="../shared/art/orbit.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Orbit Pavilion / 可旋转展馆</p><h2>轨道展馆</h2><p>绕着三件悬浮雕塑移动，在同一空间里切换展位。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="tides/"><img class="cover cover-tides" src="../shared/art/tides.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Room of Tides / 可逆时间场景</p><h2>潮线档案室</h2><p>用潮位改变水线，在低潮与高潮之间观察海底地貌的变化。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="prism/"><img class="cover cover-prism" src="../shared/art/prism.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Prism Chamber / 光照实验</p><h2>棱镜陈列室</h2><p>调换入射角与灯色，观察同一组几何体的反射和阴影。</p></div><span class="enter" aria-hidden="true">↗</span></div></a><a class="work-card" href="score/"><img class="cover cover-score" src="../shared/art/score.webp" alt="" width="1000" height="670"><div class="card-meta"><div><p class="label">Light Score / 光谱编排</p><h2>光谱乐谱</h2><p>在十二拍上排列三层光带，打开声音后可听到同一段结构。</p></div><span class="enter" aria-hidden="true">↗</span></div></a></section>
-</main><footer class="foot"><a class="brand" href="../">并置 <span>PARALLAX</span></a><p>数字设计作品集</p><a href="#main">回到顶部</a></footer>
+<body class="interactive-spaces">
+<a class="skip" href="#main">跳到内容</a>
+<header class="site-header"><a class="wordmark" href="../">并置</a><nav aria-label="作品分类"><a href="../web-design/">网页设计</a><a aria-current="page" href="../interactive-spaces/">交互空间</a><a href="../data-narratives/">数据叙事</a></nav></header>
+<main id="main" class="page index collection">
+<h1>交互空间</h1>
+<div class="index-grid">
+<ul class="collection-list"><li><a data-preview="passage" href="passage/"><strong>走廊</strong><span>走动，观察三个开口怎样重叠</span></a></li><li><a data-preview="window" href="window/"><strong>窗影</strong><span>太阳越低，光斑落得越远</span></a></li><li><a data-preview="wall" href="wall/"><strong>展墙</strong><span>比较三张画的间距和悬挂高度</span></a></li><li><a data-preview="listening" href="listening/"><strong>声位</strong><span>听同一个声源怎样穿过左右声道</span></a></li></ul>
+<figure class="index-preview">
+<a href="passage/" id="featured-link" aria-label="查看走廊"><canvas id="featured" width="960" height="655" aria-hidden="true"></canvas></a>
+<figcaption><span id="featured-title">走廊</span></figcaption>
+</figure>
+</div>
+</main>
 </body>
 </html>
