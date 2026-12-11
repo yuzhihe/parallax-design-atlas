@@ -1,0 +1,7 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>日期</title><link rel=stylesheet href=flatpickr.min.css><link rel=stylesheet href=base.css>
+<style>body{background:white}main{width:308px}input[readonly]{display:none}.flatpickr-calendar{box-shadow:none}.flatpickr-day:is(.selected,.startRange,.endRange,.selected:hover,.endRange:hover){background:#191919;border-color:#191919}.flatpickr-day.inRange{background:#eee;border-color:#eee;box-shadow:-5px 0 #eee,5px 0 #eee}.flatpickr-day.today{border-color:#e85e3d}.flatpickr-weekdays{margin:16px 0 8px}footer{border-top:1px solid #ddd;margin-top:18px;padding-top:8px}.flatpickr-current-month{display:flex;justify-content:center}</style>
+<main><input id=dates><footer><output id=range>选择起止日期</output><button id=clearBtn>清除</button></footer></main>
+<script src=flatpickr.min.js></script><script src=zh.js></script><script>
+let cal=flatpickr(dates,{mode:'range',inline:true,locale:'zh',disableMobile:true,onChange:v=>{let fmt=x=>(x.getMonth()+1)+'月'+x.getDate()+'日';range.textContent=v.length===2?v.map(fmt).join(' 至 ')+' · '+(1+Math.round((v[1]-v[0])/86400000))+' 天':v.length?fmt(v[0])+' 起':'选择起止日期'}})
+clearBtn.onclick=()=>cal.clear()
+</script></html>

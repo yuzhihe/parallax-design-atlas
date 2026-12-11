@@ -1,0 +1,9 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>选色</title><link rel=stylesheet href=base.css>
+<style>main{width:min(76vw,320px)}header{margin-bottom:32px}#sample{width:46px;height:46px}input{background:none;border:none;font:28px Georgia;width:150px;text-transform:uppercase}#wheel{display:flex;justify-content:center}</style>
+<main><header><div id=sample></div><input id=hex aria-label="色值" maxlength=7></header><div id=wheel></div><footer><output id=rgb></output><button id=copy>复制</button></footer></main>
+<script src=iro.min.js></script><script>
+const picker=new iro.ColorPicker('#wheel',{width:Math.min(innerWidth*.76,innerHeight*.48,320),color:'#e85e3d',sliderSize:16,sliderMargin:24})
+const render=c=>{sample.style.background=hex.value=c.hexString;rgb.textContent=c.rgbString;copy.textContent='复制'};render(picker.color);picker.on('color:change',render)
+hex.onchange=()=>{if(/^#?[a-f0-9]{6}$/i.test(hex.value))picker.color.hexString=hex.value;hex.value=picker.color.hexString}
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(hex.value);copy.textContent='已复制'}catch{hex.select();if(document.execCommand('copy'))copy.textContent='已复制'}}
+</script></html>
