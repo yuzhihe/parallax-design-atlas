@@ -1,0 +1,80 @@
+.basalt { --paper: #e4eae9; --ink: #1c2b2d; --quiet: #405456; --rule: #bbc9ca; --red: #145d64; }
+.basalt-hero { display: grid; grid-template-columns: .70fr 1.3fr; min-height: 68svh; }
+.basalt-word { display: grid; align-content: center; gap: 1rem; padding: 2.3rem var(--gutter); }
+.basalt-word h1,.herb-hero h1 { font: 650 clamp(3.4rem,8vw,9.2rem)/1.05 var(--serif); letter-spacing: -.092em; }
+.basalt-word p:not(.label) { max-width: 15rem; }
+.basalt-hero figure { position: relative; min-height: 365px; }
+.basalt-hero img,.herb-hero img { width: 100%; height: 100%; }
+.basalt-hero figcaption { position: absolute; bottom: 1rem; right: 1rem; background: #1c2b2de8; color: white; padding: .35rem .65rem; }
+.basalt-case,.object-spec,.herb-archive { padding: clamp(29px, 6vw, 88px) var(--gutter); }
+.basalt-case { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(21px, 5vw, 65px); align-items: center; }
+.basalt-case h2,.object-spec h2,.herb-search h2 { font-size: clamp(1.7rem, 4vw, 3.1rem); line-height: 1.21; margin: .28rem 0 .8rem; }
+.basalt-case .switch { margin: 1.15rem 0; }
+.basalt-case #basalt-note { min-height: 8rem; }
+.basalt-case h3 { margin-bottom: .25rem; }
+.basalt-plan canvas { width: 100%; height: auto; background: #172b31; }
+.basalt-plan figcaption { margin-top: .55rem; color: var(--quiet); font-size: .89rem; }
+.chromatic { --paper: #e9e9f2; --ink: #181c43; --quiet: #4b4f71; --rule: #c8c9db; --red: #333faf; }
+.object { --obj-bg: #282f95; --obj-ink: #f6f5fa; display: grid; grid-template-columns: .8fr 1.2fr; min-height: 67svh; background: var(--obj-bg); color: var(--obj-ink); transition: background .25s; }
+.object[data-finish="1"] { --obj-bg: #284b3c; }
+.object[data-finish="2"] { --obj-bg: #91412c; }
+.object-copy { align-self: center; padding: 2.6rem 2rem 2.6rem var(--gutter); }
+.object h1 { font-size: clamp(4.2rem, 10vw, 11rem); letter-spacing: -.105em; line-height: 1.1; margin-block: .26rem .75rem; white-space: nowrap; }
+.object h1 span { font: 560 clamp(1.2rem, 2.8vw, 3.3rem) var(--mono); vertical-align: top; letter-spacing: 0; margin-left: .5rem; }
+.object-copy > p:not(.label) { max-width: 26rem; }
+.object fieldset,.data-panel fieldset { border: 0; padding: 0; margin: 1.45rem 0 .9rem; }
+.object legend { margin-bottom: .48rem; }
+.finishes { display: flex; gap: 1rem; flex-wrap: wrap; }
+.finishes label { display: grid; justify-items: center; gap: .25rem; cursor: pointer; }
+.finishes input { accent-color: #fff; }
+.swatch { display: block; border-radius: 100%; width: 1.4rem; aspect-ratio: 1; outline: 1px solid #ffffff75; }
+.swatch.blue { background: #283cbe; }
+.swatch.green { background: #517e57; }
+.swatch.oxide { background: #c06743; }
+.object-image { position: relative; background: #283174; overflow: hidden; }
+.object-image img { width: 100%; height: 100%; min-height: 400px; transition: filter .30s; }
+.object[data-finish="1"] img { filter: hue-rotate(285deg) saturate(.58); }
+.object[data-finish="2"] img { filter: hue-rotate(154deg) saturate(.81); }
+.object-image figcaption { position: absolute; background: #181a31d9; bottom: 1rem; right: 1rem; padding: .25rem .65rem; }
+.object-spec dl { display: grid; grid-template-columns: repeat(4,1fr); gap: .8rem; border-block: 1px solid var(--rule); padding: 1rem 0; }
+.object-spec dt { font-size: .85rem; color: var(--quiet); }
+.object-spec dd { font-size: clamp(1rem, 2.2vw, 1.38rem); font-weight: 670; }
+.margin { --paper: #f1e7d5; --ink: #2d1d26; --quiet: #634957; --rule: #cbb7b8; --red: #943422; }
+.margin-cover { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 0 var(--gutter); padding-block: clamp(22px,4vw,54px) 1rem; border-bottom: 5px solid var(--ink); }
+.margin-cover h1 { font: 850 clamp(5rem, 15vw, 15rem)/.97 var(--serif); letter-spacing: -.13em; padding-bottom: .11em; }
+.margin-cover h1 span { color: var(--red); }
+.margin-cover > span { border-left: 1px solid; padding-left: .75rem; margin-bottom: .5rem; white-space: nowrap; }
+.margin-story { display: grid; grid-template-columns: 1.32fr .68fr; gap: clamp(16px, 4vw, 48px); margin: 1.2rem var(--gutter) 0; }
+.margin-story img { width: 100%; height: auto; aspect-ratio: 1.66; }
+.margin-story figcaption { margin-top: .4rem; color: var(--quiet); font-size: .88rem; }
+.margin-toc { align-self: center; }
+.margin-toc h2 { font: 720 clamp(1.6rem,4vw,3.5rem) var(--serif); }
+.margin-toc nav { margin: 1rem 0; border-top: 1px solid var(--rule); }
+.margin-toc a { display: block; padding: .4rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.margin-articles { max-width: 55rem; margin: auto; padding: clamp(32px,7vw,90px) var(--gutter); }
+.margin-articles article { border-top: 1px solid var(--rule); padding-block: 1.4rem 1.8rem; }
+.margin-articles h2 { font: 650 clamp(1.55rem,3.8vw,2.75rem) var(--serif); margin: .4rem 0 .6rem; }
+.margin-articles p+p { margin-top: .65rem; }
+.herbarium { --paper: #e8e9d8; --ink: #303623; --rule: #c3c6ae; --quiet: #505844; --red: #6c3422; }
+.herb-hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; align-items: center; margin: clamp(20px,4vw,52px) var(--gutter) 0; border-bottom: 1px solid var(--rule); padding-bottom: clamp(20px,4vw,52px); }
+.herb-hero h1 { font-size: clamp(3.3rem,6.8vw,7rem); margin: .1em 0 .2em; }
+.herb-hero p:not(.label) { margin-bottom: 1rem; }
+.herb-hero img { aspect-ratio: 1.45; }
+.herb-search { display: grid; grid-template-columns: 1fr 1fr .55fr; gap: 1.2rem; align-items: end; }
+.herb-search input,.herb-search select { background: #f2f1e7; border: 1px solid var(--rule); width: 100%; padding: .55rem; display: block; }
+#specimen-count { margin-top: 1.55rem; color: var(--quiet); }
+.specimens { border-top: 1px solid var(--rule); }
+.specimens details { border-bottom: 1px solid var(--rule); }
+.specimens summary { display: grid; grid-template-columns: 1fr 1fr minmax(4rem,auto); gap: .6rem; padding: .85rem 0; }
+.specimens summary strong::before { content: '+'; font-family: var(--mono); display: inline-block; width: 1.5em; }
+.specimens details[open] strong::before { content: '−'; }
+.specimens details p { margin: .15rem 0 .95rem 1.6rem; max-width: 44rem; }
+@media(max-width: 680px) {
+  .basalt-hero,.basalt-case,.object,.margin-story,.herb-hero { grid-template-columns: 1fr; }
+  .basalt-hero figure,.object-image img { min-height: 240px; }
+  .basalt-word h1 br { display: none; }
+  .object-copy { padding-inline: var(--gutter); }
+  .object-spec dl,.herb-search { grid-template-columns: 1fr 1fr; }
+  .herb-search h2 { grid-column: 1/-1; }
+  .specimens summary { grid-template-columns: .75fr 1.15fr auto; font-size: .88rem; }
+}
