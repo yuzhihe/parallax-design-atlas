@@ -1,3 +1,4 @@
+import { floorDepth, opening, room, slope } from './window-model.js';
 import { atmosphere, census, cities, colors, hoursOfDay, rainfall } from './series.js';
 
 function surface(canvas, color) {
@@ -37,12 +38,12 @@ function text(c,value,x,y,color='#5d605a',size=19,align='left',font='Arial, "Not
 
 export function windowDrawing(canvas, elevation, guides=true) {
   const c = surface(canvas,'#1f2220');
-  const project = ([x,y,z]) => [104 + 83*x + 51*z, 394 + 9*x - 84*y - 30*z];
+  const project = ([x,y,z]) => [104 + 118*x + 33*z, 407 + 15*x - 73*y - 17.5*z];
   const paint = (points,fill,stroke,width=1) => path(c,points.map(project),fill,stroke,width);
-  const floor = 7.5, sill = .85, head = 2.35, width = 3.75, ceiling = 3.05;
-  const a = .76, b = 2.66;
-  const slope = Math.tan(elevation*Math.PI/180);
-  const start = sill/slope, end = head/slope;
+  const { sill, head, start: a, end: b, middle } = opening;
+  const floor = floorDepth, width = room.back, ceiling = room.top;
+  const rise = slope(elevation);
+  const start = sill/rise, end = head/rise;
   paint([[0,0,width],[floor,0,width],[floor,ceiling,width],[0,ceiling,width]],'#2b2f2b','#4a5149');
   paint([[0,0,0],[floor,0,0],[floor,0,width],[0,0,width]],'#484b40','#697063');
   paint([[floor,0,0],[floor,0,width],[floor,ceiling,width],[floor,ceiling,0]],'#3a3f37','#555b4e');
@@ -54,10 +55,12 @@ export function windowDrawing(canvas, elevation, guides=true) {
   c.clip();
   for (let x=.75; x<floor; x+=.75) paint([[x,0,0],[x,0,width]],null,'#555b4f');
   for (let z=.75; z<width; z+=.75) paint([[0,0,z],[floor,0,z]],null,'#555b4f');
-  paint([[start,0,a],[end,0,a],[end,0,b],[start,0,b]],'#e9ba72','#f2cb8f',1.1);
+  for (const [z0,z1] of [[a,middle-.033],[middle+.033,b]]) {
+    paint([[start,0,z0],[end,0,z0],[end,0,z1],[start,0,z1]],'#e9ba72','#f2cb8f',1.1);
+  }
   c.restore();
   if (end>floor) {
-    const top = head - slope*floor;
+    const top = head - rise*floor;
     paint([[floor,0,a],[floor,top,a],[floor,top,b],[floor,0,b]],'#d39f62');
   }
   paint([[0,0,0],[0,sill,0],[0,sill,width],[0,0,width]],'#353b34','#626a5c');
@@ -68,16 +71,16 @@ export function windowDrawing(canvas, elevation, guides=true) {
   paint([[0,sill,(a+b)/2],[0,head,(a+b)/2]],null,'#d9dabb',1.25);
   if (guides) {
     c.setLineDash([7,7]);
-    paint([[0,head,a],[Math.min(end,floor),Math.max(0,head-slope*floor),a]],null,'#f2d292',1.7);
+    paint([[0,head,a],[Math.min(end,floor),Math.max(0,head-rise*floor),a]],null,'#f2d292',1.7);
     paint([[0,sill,a],[start,0,a]],null,'#f2d292',1.7);
     c.setLineDash([]);
     paint([[0,0,-.22],[floor,0,-.22]],null,'#8c9483');
-    for (let x=0;x<=floor;x+=1.5) {
+    for (const x of [0,1,2,3,4,floor]) {
       const [px,py] = project([x,0,-.22]);
       path(c,[[px,py-4],[px,py+4]],null,'#8c9483');
       text(c,x.toFixed(x%1 ? 1 : 0),px,py+22,'#b9bcb2',15,'center');
     }
-    text(c,'m',748,490,'#b9bcb2',15);
+    text(c,'m',692,505,'#b9bcb2',15);
   }
   return [start,end];
 }

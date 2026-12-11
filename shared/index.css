@@ -1,11 +1,7 @@
 .index h1 { margin-bottom: clamp(23px, 4vw, 48px); }
 .index-grid { display: grid; grid-template-columns: minmax(0,.77fr) minmax(0,1.23fr); align-items: start; gap: clamp(32px,6vw,92px); }
-.index-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.85rem clamp(1rem,4vw,2.5rem); }
-.index-list h2 { border-top: 1px solid var(--line); margin-bottom: .53rem; padding-top: .48rem; font-size: .92rem; }
-.index-list h2 a,.index-list li a,.collection-list a { text-decoration: none; }
-.index-list ul,.collection-list { list-style: none; padding: 0; }
-.index-list li a { display: block; padding: .32rem 0; width: fit-content; }
-.index-list li a:hover,.index-list li a:focus-visible { text-decoration: underline; }
+.collection-list { list-style: none; padding: 0; }
+.collection-list a { text-decoration: none; }
 .index-preview > a { display: block; background: #edeee8; }
 .index-preview canvas { width: 100%; aspect-ratio: 960/655; height: auto; }
 .index-preview figcaption { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .86rem; margin-top: .56rem; }
@@ -15,7 +11,4 @@
 .collection-list span { font-size: .9rem; color: var(--muted); }
 @media(max-width: 760px) {
   .index-grid { grid-template-columns: 1fr; gap: 1.8rem; }
-  .home .index-preview { grid-row: 1; }
-  .home .index-preview canvas { aspect-ratio: 1.70; object-fit: cover; }
-  .index-list { gap: 1rem 1.55rem; }
 }

@@ -1,3 +1,4 @@
+import { floorDepth } from './window-model.js';
 import { passageDrawing, soundDrawing, wallDrawing, windowDrawing } from './drawing.js';
 
 const work = document.querySelector('[data-work]').dataset.work;
@@ -23,11 +24,16 @@ function passage() {
 
 function windowScene() {
   const note = document.getElementById('window-note');
+  const input = document.getElementById('elevation');
+  const light = new URLSearchParams(location.search).get('light');
+  if (light && /^\d{2}$/.test(light) && Number(light) >= 15 && Number(light) <= 75) {
+    input.value = light;
+  }
   ranges(['elevation'], () => {
     unit('elevation','°');
     const [start,end] = windowDrawing(scene,value('elevation'));
-    const near = start.toFixed(1), far = Math.min(end,7.5).toFixed(1);
-    if (end>7.5) {
+    const near = start.toFixed(1), far = Math.min(end,floorDepth).toFixed(1);
+    if (end>floorDepth) {
       note.textContent = `光斑从距窗 ${near} 米处延伸到对面的墙。`;
     } else {
       note.textContent = `光斑落在距窗 ${near} 至 ${far} 米的地面。`;
