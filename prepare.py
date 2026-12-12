@@ -29,9 +29,6 @@ if __name__=='__main__':
     for name,data in source('codrops/ContentLayoutTransition','ef96cdc22f1d7b8b426f73283c6c70e163eb9b29').items():
         if name.startswith('dist/') and name.endswith(('.jpg','.ico')):
             save('web/tanaka/'+Path(name).name,data)
-    for name,data in source('codrops/astro-shop-view-transitions','0b431f92e10c693e156ee7644ac0f9f179407b04').items():
-        if name.startswith('public/products/') and name.endswith('.webp'):
-            save('web/form/products/'+Path(name).name,data)
     north=source('codrops/atelier-north','6703fc3f15ec92979964070814a99855d0baa38f')
     for name in ['project01.DhNzZ2PT.jpg','project02.BYYaIvGS.jpg','project03.CHU_m_Lw.jpg','project04.B8-RX17o.jpg','project05.FGyTdRVy.jpg']:
         save('web/north/_astro/'+name,north['src/assets/'+name.split('.')[0]+'.jpg'])

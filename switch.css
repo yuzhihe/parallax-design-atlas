@@ -1,24 +1,14 @@
 *{box-sizing:border-box}
-body{margin:0;display:flex;flex-direction:column;height:100dvh;font:14px Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:#101011;color:#a5a5a4}
-nav{position:relative;display:flex;align-items:center;gap:clamp(14px,2.6vw,40px);padding:0 3vw;height:54px;flex:none}
-a{display:grid;place-items:center;color:inherit;text-decoration:none;line-height:44px;transition:color .2s,transform .2s}
-a:first-child{margin-right:auto;color:#eee;font:italic 21px Georgia,serif;height:44px}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;font:14px Arial,sans-serif;background:#101011;color:#adadac}
+nav{position:relative;display:flex;align-items:center;gap:clamp(18px,2.5vw,40px);padding:0 3vw;height:54px;flex:none}
+nav span{margin-right:auto;font:italic 21px Georgia,serif;color:#eee;padding-left:20px;border-left:1px solid #454546}
+a{display:grid;place-items:center;color:inherit;text-decoration:none;line-height:44px;white-space:nowrap;transition:color .2s,transform .2s}
+.home{width:38px;height:44px;margin-left:-8px;margin-right:calc(12px - clamp(18px,2.5vw,40px))}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 a[aria-current],a:hover{color:white}
 a:active{transform:scale(.91)}
 nav:after{content:"";position:absolute;left:0;bottom:7px;height:2px;background:#eb7851;translate:var(--left) 0;width:var(--width);transition:translate .48s cubic-bezier(.22,1,.36,1),width .4s}
 iframe{flex:1;border:0;width:100%;min-height:0}
-@media(max-width:620px){nav{gap:0;justify-content:space-between;padding:0 3.5vw}a:first-child{font-size:19px;margin:0}a{font-size:14px;line-height:45px}}
-@media(max-width:380px){a:first-child{font-size:16px}nav{padding:0 2vw}}
+@media(max-width:650px){nav{gap:0;justify-content:space-between;padding:0 3.5vw}nav span{display:none}.home{margin-right:0}}
+@media(max-width:350px){nav{padding:0 2.5vw}a{font-size:13px}.home{margin-left:-5px;width:30px}}
 @media(prefers-reduced-motion:reduce){*,nav:after{transition:none!important}}
-@media(max-width:560px){
- nav.many{gap:18px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
- nav.many a{flex:none}
- nav a{white-space:nowrap}
-}
-@media(max-width:355px){nav:not(.many) a{font-size:13px}}
-@media(max-width:460px){
- nav.many{justify-content:space-between;gap:0;padding:0 3vw}
- nav.many a:first-child{font-size:0;display:flex;align-items:center;width:20px}
- nav.many a:first-child:before{content:"";width:11px;height:11px;display:block;border-radius:50%;border:1px solid #eee;box-shadow:inset 4px 0 #eee}
-}
-@media(max-width:345px){nav.many{padding:0 2vw}nav.many a{font-size:13px}}
