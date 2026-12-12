@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>光圈</title><link rel=stylesheet href=base.css>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Iris</title><link rel=stylesheet href=base.css>
 <style>
 body{background:#1b1c1d;color:#ddd;--accent:#fa8050}
 main{width:min(88vw,63svh,460px);text-align:center}
@@ -18,11 +18,11 @@ button{font:300 25px Arial;width:44px;color:#aaa}
 output{font:normal 32px Georgia;width:100px;letter-spacing:-.025em}
 </style>
 <main>
-<div id=lens role=slider aria-label="光圈" tabindex=0 aria-valuemin=0 aria-valuemax=8>
+<div id=lens role=slider aria-label="Iris" tabindex=0 aria-valuemin=0 aria-valuemax=8>
 <div id=disc></div><div id=pin></div>
 <svg id=ring viewBox="-210 -210 420 420"></svg>
 <div id=view><svg viewBox="-110 -110 220 220"><defs><linearGradient id=metal x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#171818"/><stop offset=".6" stop-color="#45474a"/><stop offset="1" stop-color="#1a1b1e"/></linearGradient></defs><g id=blades></g><path id="hole"/></svg></div></div>
-<footer><button aria-label="开大" id=minus>−</button><output id=number></output><button id=plus aria-label="收小">+</button></footer>
+<footer><button aria-label="Open" id=minus>−</button><output id=number></output><button id=plus aria-label="Close">+</button></footer>
 </main>
 <script>
 const stops=[1.4,2,2.8,4,5.6,8,11,16,22], step=32, motion=!matchMedia('(prefers-reduced-motion: reduce)').matches

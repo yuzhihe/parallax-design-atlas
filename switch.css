@@ -10,3 +10,15 @@ iframe{flex:1;border:0;width:100%;min-height:0}
 @media(max-width:620px){nav{gap:0;justify-content:space-between;padding:0 3.5vw}a:first-child{font-size:19px;margin:0}a{font-size:14px;line-height:45px}}
 @media(max-width:380px){a:first-child{font-size:16px}nav{padding:0 2vw}}
 @media(prefers-reduced-motion:reduce){*,nav:after{transition:none!important}}
+@media(max-width:560px){
+ nav.many{gap:18px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+ nav.many a{flex:none}
+ nav a{white-space:nowrap}
+}
+@media(max-width:355px){nav:not(.many) a{font-size:13px}}
+@media(max-width:460px){
+ nav.many{justify-content:space-between;gap:0;padding:0 3vw}
+ nav.many a:first-child{font-size:0;display:flex;align-items:center;width:20px}
+ nav.many a:first-child:before{content:"";width:11px;height:11px;display:block;border-radius:50%;border:1px solid #eee;box-shadow:inset 4px 0 #eee}
+}
+@media(max-width:345px){nav.many{padding:0 2vw}nav.many a{font-size:13px}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>选段</title><link rel=stylesheet href=base.css>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Audio</title><link rel=stylesheet href=base.css>
 <style>
 body{background:#191a1b;color:#f7f7f6;--accent:#ef8867}p{color:#aaa}
 #wave{margin:5vh 0 0;position:relative}
@@ -20,7 +20,7 @@ footer{gap:12px}#time{margin-right:auto}#now{color:var(--accent);font:18px Georg
 </style>
 <main><h1>Old Man and the Sea II</h1><header><p>Ivan Chew</p><output id=now>0.0 s</output></header>
 <div id=wave></div><div id=ruler></div>
-<footer><button disabled id=play aria-label="播放选段"><svg viewBox="0 0 24 24"><path d="M6 4L13 8L13 16L6 20Z"/><path d="M12 7.5L20 12L20 12L12 16.5Z"/></svg></button><output id=time></output><button id=loop aria-pressed=false>循环</button><button id=reset disabled>重置</button></footer></main>
+<footer><button disabled id=play aria-label="Play selection"><svg viewBox="0 0 24 24"><path d="M6 4L13 8L13 16L6 20Z"/><path d="M12 7.5L20 12L20 12L12 16.5Z"/></svg></button><output id=time></output><button id=loop aria-pressed=false>Loop</button><button id=reset disabled>Reset</button></footer></main>
 <script src=wavesurfer.min.js></script><script src=regions.min.js></script><script>
 for(let i=0;i<=35;i+=5)ruler.innerHTML+='<span>'+String(i).padStart(2,'0')+'</span>'
 const regions=WaveSurfer.Regions.create(),ws=WaveSurfer.create({container:'#wave',url:'sea.mp3',waveColor:'#888987',progressColor:'#fff',cursorColor:'#eee',barWidth:2,barGap:2,height:144,plugins:[regions]})
@@ -33,8 +33,8 @@ play.disabled=reset.disabled=false
 play.onclick=()=>{if(ws.isPlaying()){ws.pause();resume=true}else{ws.play(resume&&ws.getCurrentTime()>=r.start&&ws.getCurrentTime()<r.end?ws.getCurrentTime():r.start);resume=false}}
 loop.onclick=()=>loop.setAttribute('aria-pressed',repeat=!repeat)
 reset.onclick=()=>{ws.pause();r.setOptions({start:6,end:21});ws.setTime(6);update();resume=false}
-ws.on('play',()=>{play.classList.add('on');play.setAttribute('aria-label','暂停')})
-ws.on('pause',()=>{play.classList.remove('on');play.setAttribute('aria-label','播放选段')})
+ws.on('play',()=>{play.classList.add('on');play.setAttribute('aria-label','Pause')})
+ws.on('pause',()=>{play.classList.remove('on');play.setAttribute('aria-label','Play selection')})
 ws.on('timeupdate',t=>{now.textContent=t.toFixed(1)+' s';if(ws.isPlaying()&&t>=r.end){if(repeat)ws.setTime(r.start);else ws.pause()}})
 ws.on('finish',()=>{if(repeat)ws.play(r.start)})
 ws.on('interaction',t=>{resume=t>=r.start&&t<r.end})

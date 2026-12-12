@@ -9,6 +9,7 @@ function show(){
  const el=locate()
  links.forEach(a=>a===el?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
  frame.title=el.textContent
+ if(el.parentNode.scrollWidth>el.parentNode.clientWidth)el.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})
  frame.contentWindow.location.replace(new URL(el.dataset.file,location.href))
 }
 onhashchange=show;onresize=locate;show()

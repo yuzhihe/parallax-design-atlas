@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>计时</title><link rel=stylesheet href=base.css>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Timer</title><link rel=stylesheet href=base.css>
 <style>
 body{background:#f4f1e9;color:#2f3029}
 main{width:min(88vw,66svh,460px)}
@@ -16,13 +16,13 @@ footer{justify-content:center;gap:48px;margin-top:24px}
 #face:active #progress{transition:none}
 </style>
 <main>
-<svg id=face viewBox="-210 -210 420 420" tabindex=0 role=slider aria-label="计时分钟" aria-valuemin="0" aria-valuemax="60">
+<svg id=face viewBox="-210 -210 420 420" tabindex=0 role=slider aria-label="Minutes" aria-valuemin="0" aria-valuemax="60">
 <circle r="180" fill="none" stroke="#24231a22"/>
 <circle id=progress r="180" fill="none" stroke="#df5930" stroke-width="2.5" pathLength="360" transform="rotate(-90)" />
 <g id=ticks></g><g id=hand><path d="M0 -199V-130" stroke="#df5930" stroke-width="2"/><circle cy="-180" r="7" fill="#df5930"/></g>
 <text id=read y="-4"></text>
 </svg>
-<footer><button id=reset>复位</button><button id=go>开始</button><button id=extra>+1 分</button></footer>
+<footer><button id=reset>Reset</button><button id=go>Start</button><button id=extra>+1 min</button></footer>
 </main>
 <script>
 const stored=JSON.parse(localStorage.getItem('kitchenDial')||'null')
@@ -39,7 +39,7 @@ function show(){
  progress.setAttribute('stroke-dasharray',d+' 360')
  read.textContent=[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':')
  face.setAttribute('aria-valuenow',left/60);face.setAttribute('aria-valuetext',read.textContent)
- go.textContent=end?'暂停':left===duration?'开始':left?'继续':'再来'
+ go.textContent=end?'Pause':left===duration?'Start':left?'Resume':'Repeat'
 }
 function adjust(v){end=0;left=duration=Math.max(1,Math.min(3600,v));show();save()}
 function point(e){
