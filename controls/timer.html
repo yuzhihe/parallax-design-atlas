@@ -1,0 +1,60 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>计时</title><link rel=stylesheet href=base.css>
+<style>
+body{background:#f4f1e9;color:#2f3029}
+main{width:min(88vw,66svh,460px)}
+#face{display:block;touch-action:none;width:100%;cursor:grab;user-select:none;overflow:visible}
+#face:active{cursor:grabbing}
+text{font:14px Arial;fill:currentColor;text-anchor:middle;dominant-baseline:central}
+#read{font:58px "Times New Roman",serif;letter-spacing:-.035em}
+footer{justify-content:center;gap:48px;margin-top:24px}
+#go{color:var(--accent)}
+#hand{transition:transform .26s var(--ease)}
+#face:active #hand{transition:none}
+#hand circle{transition:r .25s var(--ease)}
+#face:hover #hand circle{r:9}
+#progress{transition:stroke-dasharray .18s linear}
+#face:active #progress{transition:none}
+</style>
+<main>
+<svg id=face viewBox="-210 -210 420 420" tabindex=0 role=slider aria-label="计时分钟" aria-valuemin="0" aria-valuemax="60">
+<circle r="180" fill="none" stroke="#24231a22"/>
+<circle id=progress r="180" fill="none" stroke="#df5930" stroke-width="2.5" pathLength="360" transform="rotate(-90)" />
+<g id=ticks></g><g id=hand><path d="M0 -199V-130" stroke="#df5930" stroke-width="2"/><circle cy="-180" r="7" fill="#df5930"/></g>
+<text id=read y="-4"></text>
+</svg>
+<footer><button id=reset>复位</button><button id=go>开始</button><button id=extra>+1 分</button></footer>
+</main>
+<script>
+const stored=JSON.parse(localStorage.getItem('kitchenDial')||'null')
+let {duration,left,end}=stored||{duration:1500,left:1500,end:0},active=false,lastAngle
+function save(){localStorage.setItem('kitchenDial',JSON.stringify({duration,left,end}))}
+for(let i=0;i<120;i++){
+ const a=3*i,t=a*Math.PI/180
+ ticks.innerHTML+='<path transform="rotate('+a+')" stroke="currentColor" opacity="'+(i%2?.35:.85)+'" d="M0 -172V-'+(i%10?i%2?166:161:151)+'"/>'+(i%10?'':'<text x="'+(130*Math.sin(t))+'" y="'+(-130*Math.cos(t))+'">'+(i/2||60)+'</text>')
+}
+function show(){
+ if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;save();read.animate([{opacity:.2},{opacity:1}],{duration:600,iterations:3})}}
+ let d=left/10
+ hand.setAttribute('transform','rotate('+d+')')
+ progress.setAttribute('stroke-dasharray',d+' 360')
+ read.textContent=[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':')
+ face.setAttribute('aria-valuenow',left/60);face.setAttribute('aria-valuetext',read.textContent)
+ go.textContent=end?'暂停':left===duration?'开始':left?'继续':'再来'
+}
+function adjust(v){end=0;left=duration=Math.max(1,Math.min(3600,v));show();save()}
+function point(e){
+ const box=face.getBoundingClientRect(),dx=e.clientX-box.left-box.width/2,dy=e.clientY-box.top-box.height/2
+ if(Math.hypot(dx,dy)<box.width*.23)return
+ let d=(360+Math.atan2(dx,-dy)*180/Math.PI)%360
+ if(lastAngle!==undefined){if(lastAngle>300&&d<60)d=360;else if(lastAngle<60&&d>300)d=0}
+ lastAngle=d;adjust(Math.max(30,Math.round(d/3)*30))
+}
+face.onpointerdown=e=>{active=true;face.setPointerCapture(e.pointerId);point(e)}
+face.onpointermove=e=>{if(active)point(e)}
+face.onlostpointercapture=()=>{active=false;lastAngle=undefined}
+face.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();adjust(left+(['ArrowRight','ArrowUp'].includes(e.key)?30:-30))}}
+go.onclick=()=>{if(!left)left=duration;end=end?0:Date.now()+left*1000;show();save()}
+reset.onclick=()=>adjust(duration)
+extra.onclick=()=>{let running=!!end;adjust(left+60);if(running)go.click()}
+show();setInterval(()=>{if(end)show()},200)
+</script></html>

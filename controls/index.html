@@ -1,12 +1,2 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>交互控件</title><link rel=stylesheet href=../switch.css>
- <nav><a href="../">首页</a><a href="#wave" data-file="wave.html">选段</a><a href="#crop" data-file="crop.html">裁图</a><a href="#color" data-file="color.html">选色</a><a href="#date" data-file="date.html">日期</a></nav><iframe title="交互控件" allowfullscreen></iframe>
- <script>
- let links=[...document.querySelectorAll('[data-file]')],frame=document.querySelector('iframe')
- function show(){
- let current=links.find(a=>a.hash===location.hash)||links[0]
- links.forEach(a=>a.toggleAttribute('aria-current',a===current))
- frame.title=current.textContent
- frame.contentWindow.location.replace(new URL(current.dataset.file,location.href))
- }
- onhashchange=show;show()
- </script></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Objects</title><link rel="stylesheet" href="../switch.css">
+<nav><a href="../" aria-label="返回首页">Objects</a><a href="#iris" data-file="iris.html">光圈</a><a href="#wave" data-file="wave.html">选段</a><a href="#curve" data-file="curve.html">曲线</a><a href="#crop" data-file="crop.html">裁图</a><a href="#timer" data-file="timer.html">计时</a><a href="#color" data-file="color.html">选色</a><a href="#date" data-file="date.html">日期</a></nav><iframe title="Objects" allowfullscreen></iframe><script src="../switch.js"></script></html>
