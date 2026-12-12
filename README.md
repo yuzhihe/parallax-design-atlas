@@ -1,6 +1,6 @@
 # Pages & Objects
 
-[Live site](https://parallax-design-atlas.nativeopera512.chatgpt.site/) · [Pages](https://parallax-design-atlas.nativeopera512.chatgpt.site/web/) · [Objects](https://parallax-design-atlas.nativeopera512.chatgpt.site/controls/)
+[Portfolio PDF](https://zyulux.com/orbit/Pages-and-Objects.pdf) · [Live site](https://zyulux.com/orbit/) · [Pages](https://zyulux.com/orbit/web/) · [Objects](https://zyulux.com/orbit/controls/)
 
 网页源码不包含照片和音频原文件。安装 Python 3 与 FFmpeg 后，在仓库根目录执行 `python3 prepare.py`，从各项目公开版本下载本地预览资源。再运行 `python3 -m http.server 8000`。访问 localhost:8000。写作内容留在当前浏览器中。
 
